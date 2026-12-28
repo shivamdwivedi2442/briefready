@@ -1,0 +1,45 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+@theme {
+  --font-sans: 'Space Grotesk', sans-serif;
+  --font-mono: 'Space Mono', monospace;
+}
+body {
+  @apply text-neutral-900 antialiased font-sans;
+  background-color: #fff4c2;
+  background-image: linear-gradient(#0000000f 1px, transparent 1px), linear-gradient(90deg, #0000000f 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+@layer components {
+.box { @apply border-[3px] border-neutral-900 bg-white; box-shadow: 8px 8px 0 #111; animation: rise .4s ease-out backwards; }
+.bar { @apply flex justify-between gap-2 border-b-[3px] border-neutral-900 bg-[#ffd23f] px-4 py-2 font-mono text-xs font-bold text-neutral-900; }
+.btn { @apply cursor-pointer border-[3px] border-neutral-900 bg-white px-4 py-2 font-mono text-xs font-bold uppercase text-neutral-900 transition-all; box-shadow: 4px 4px 0 #111; }
+.btn:hover:not(:disabled) { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 #111; }
+.btn:active:not(:disabled) { transform: translate(4px, 4px); box-shadow: 0 0 0 #111; }
+.btn:disabled { @apply cursor-not-allowed opacity-50; }
+.btn:focus-visible { outline: 3px solid #ff6a2b; outline-offset: 2px; }
+.btn-dark { @apply bg-neutral-900 text-white; box-shadow: 4px 4px 0 #ff6a2b; }
+.btn-dark:hover:not(:disabled) { box-shadow: 6px 6px 0 #ff6a2b; }
+.field { @apply w-full border-2 border-neutral-900 bg-[#fffdf7] px-3 py-2 text-sm text-neutral-900 focus:outline-3 focus:outline-[#ff6a2b]; }
+/* Dark box bg lives in components layer so utility bg colors (status cards) still win. */
+.dark .box { background-color: #171717; border-color: #f5f5f5; box-shadow: 8px 8px 0 #ff6a2b; }
+}
+.dark { color-scheme: dark; }
+.dark body {
+  color: #f5f5f5;
+  background-color: #0a0a0a;
+  background-image: linear-gradient(rgba(255,255,255,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.07) 1px, transparent 1px);
+}
+.dark .bar { border-bottom-color: #f5f5f5; }
+.dark .btn { background-color: #262626; color: #f5f5f5; border-color: #f5f5f5; box-shadow: 4px 4px 0 #000; }
+.dark .btn:hover:not(:disabled) { box-shadow: 6px 6px 0 #ff6a2b; }
+.dark .btn-dark { background-color: #ff6a2b; color: #111827; border-color: #f5f5f5; box-shadow: 4px 4px 0 #f5f5f5; }
+.dark .btn-dark:hover:not(:disabled) { box-shadow: 6px 6px 0 #f5f5f5; }
+.dark .btn-accent { color: #111827; }
+.dark .field { background-color: #262626; color: #f5f5f5; border-color: #f5f5f5; }
+.dark .field::placeholder { color: #a3a3a3; }
+.dark .briefready-title rect[fill="#111827"] { fill: #f5f5f5; }
+.cursor-blink { animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

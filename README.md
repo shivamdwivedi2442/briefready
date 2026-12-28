@@ -303,3 +303,5 @@ Solo project by **Shivam Dwivedi (Shivam Coder)** — problem framing, product/U
 ```
 
 All rights reserved.
+#   b r i e f r e a d y  
+ 
