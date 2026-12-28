@@ -13,14 +13,14 @@ export default function BriefSummary({ points, questionCount, clarity, settledFi
   ];
 
   return (
-    <div className="mb-8 grid grid-cols-2 gap-5 md:grid-cols-4">
+    <div className="mb-6 grid grid-cols-2 gap-3 sm:mb-8 sm:gap-5 md:grid-cols-4">
       {cards.map(({ name, count, color }, index) => (
         <div
           key={name}
-          className={`box px-4 py-3 text-neutral-900 ${color}`}
+          className={`box px-3 py-3 text-neutral-900 sm:px-4 ${color}`}
           style={{ animationDelay: `${index * 80}ms` }}
         >
-          <b className="block text-4xl">{String(count).padStart(2, '0')}</b>
+          <b className="block text-3xl sm:text-4xl">{String(count).padStart(2, '0')}</b>
           <span className="flex items-center gap-1.5 font-mono text-xs font-bold uppercase">
             {name}
             {STATUS_ICONS[name] && (
@@ -30,7 +30,7 @@ export default function BriefSummary({ points, questionCount, clarity, settledFi
         </div>
       ))}
 
-      <div className="box col-span-2 px-4 py-3 md:col-span-4">
+      <div className="box col-span-2 px-3 py-3 sm:px-4 md:col-span-4">
         <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs font-bold uppercase">
           <span>Brief clarity</span>
           <span>

@@ -1,8 +1,8 @@
-import AskClientPanel from './components/AskClientPanel.jsx';
+import { lazy, Suspense } from 'react';
 import BriefEditor from './components/BriefEditor.jsx';
 import BriefSummary from './components/BriefSummary.jsx';
 import ChecklistPanel from './components/ChecklistPanel.jsx';
-import Effects from './components/Effects.jsx';
+import FaqSection from './components/FaqSection.jsx';
 import Hero from './components/Hero.jsx';
 import OriginalRequestPanel from './components/OriginalRequestPanel.jsx';
 import RequestPanel from './components/RequestPanel.jsx';
@@ -12,6 +12,9 @@ import { useBrief } from './hooks/useBrief.js';
 import { useClipboard } from './hooks/useClipboard.js';
 import { useTheme } from './hooks/useTheme.js';
 import { downloadText } from './lib/download.js';
+
+const Effects = lazy(() => import('./components/Effects.jsx'));
+const AskClientPanel = lazy(() => import('./components/AskClientPanel.jsx'));
 
 export default function App() {
   const [dark, setDark] = useTheme();
@@ -29,12 +32,14 @@ export default function App() {
 
   return (
     <>
-      <Effects />
+      <Suspense fallback={null}>
+        <Effects />
+      </Suspense>
 
       <SiteHeader dark={dark} onToggleTheme={() => setDark(!dark)} onNewBrief={reset} />
 
-      <div className="mx-auto max-w-7xl px-4 py-10">
-        <header className="grid items-center gap-10 lg:grid-cols-2">
+      <main className="mx-auto max-w-7xl px-3 py-6 sm:px-4 sm:py-10">
+        <header className="grid items-center gap-8 lg:grid-cols-2 lg:gap-10">
           <Hero />
           <RequestPanel
             text={text}
@@ -46,7 +51,7 @@ export default function App() {
         </header>
 
         {brief && (
-          <main className="mt-12">
+          <section className="mt-8 sm:mt-12" aria-label="Brief workspace">
             <BriefSummary
               points={points}
               questionCount={allQuestions.length}
@@ -78,23 +83,27 @@ export default function App() {
                   onExtraChange={setExtra}
                   onRemoveItem={hideChecklistItem}
                 />
-                <AskClientPanel
-                  points={points}
-                  checklist={checklist}
-                  questions={questions}
-                  allQuestions={allQuestions}
-                  showAll={showAll}
-                  onToggleShowAll={() => setShowAll(!showAll)}
-                  onQuestionChange={editQuestion}
-                  copied={copied}
-                  onCopy={copy}
-                  onDownload={(content) => downloadText('briefready-brief.txt', content)}
-                />
+                <Suspense fallback={<div className="h-48 animate-pulse rounded-xl bg-gray-100 dark:bg-zinc-800" />}>
+                  <AskClientPanel
+                    points={points}
+                    checklist={checklist}
+                    questions={questions}
+                    allQuestions={allQuestions}
+                    showAll={showAll}
+                    onToggleShowAll={() => setShowAll(!showAll)}
+                    onQuestionChange={editQuestion}
+                    copied={copied}
+                    onCopy={copy}
+                    onDownload={(content) => downloadText('briefready-brief.txt', content)}
+                  />
+                </Suspense>
               </div>
             </div>
-          </main>
+          </section>
         )}
-      </div>
+
+        <FaqSection />
+      </main>
 
       <SiteFooter />
     </>

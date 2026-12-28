@@ -4,16 +4,22 @@
   --font-sans: 'Space Grotesk', sans-serif;
   --font-mono: 'Space Mono', monospace;
 }
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
 body {
   @apply text-neutral-900 antialiased font-sans;
+  overflow-x: hidden;
+  overflow-x: clip;
   background-color: #fff4c2;
   background-image: linear-gradient(#0000000f 1px, transparent 1px), linear-gradient(90deg, #0000000f 1px, transparent 1px);
   background-size: 32px 32px;
 }
 @layer components {
-.box { @apply border-[3px] border-neutral-900 bg-white; box-shadow: 8px 8px 0 #111; animation: rise .4s ease-out backwards; }
-.bar { @apply flex justify-between gap-2 border-b-[3px] border-neutral-900 bg-[#ffd23f] px-4 py-2 font-mono text-xs font-bold text-neutral-900; }
-.btn { @apply cursor-pointer border-[3px] border-neutral-900 bg-white px-4 py-2 font-mono text-xs font-bold uppercase text-neutral-900 transition-all; box-shadow: 4px 4px 0 #111; }
+.box { @apply min-w-0 border-[3px] border-neutral-900 bg-white; box-shadow: 8px 8px 0 #111; animation: rise .4s ease-out backwards; }
+.bar { @apply flex min-w-0 flex-wrap justify-between gap-2 border-b-[3px] border-neutral-900 bg-[#ffd23f] px-3 py-2 font-mono text-xs font-bold text-neutral-900 sm:px-4; }
+.btn { @apply max-w-full cursor-pointer border-[3px] border-neutral-900 bg-white px-3 py-2 font-mono text-xs font-bold uppercase text-neutral-900 transition-all sm:px-4; box-shadow: 4px 4px 0 #111; }
 .btn:hover:not(:disabled) { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 #111; }
 .btn:active:not(:disabled) { transform: translate(4px, 4px); box-shadow: 0 0 0 #111; }
 .btn:disabled { @apply cursor-not-allowed opacity-50; }
@@ -42,4 +48,13 @@ body {
 .cursor-blink { animation: blink 1s steps(1) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
 @keyframes rise { from { opacity: 0; transform: translateY(16px); } }
+@media (max-width: 640px) {
+  .box { box-shadow: 5px 5px 0 #111; }
+  .dark .box { box-shadow: 5px 5px 0 #ff6a2b; }
+  .btn { box-shadow: 3px 3px 0 #111; }
+  .btn:hover:not(:disabled) { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 #111; }
+  .dark .btn { box-shadow: 3px 3px 0 #000; }
+  .dark .btn:hover:not(:disabled) { box-shadow: 4px 4px 0 #ff6a2b; }
+  .dark .btn-dark { box-shadow: 3px 3px 0 #f5f5f5; }
+}
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

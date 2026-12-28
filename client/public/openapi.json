@@ -1,0 +1,95 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "BriefReady API",
+    "version": "1.0.0",
+    "description": "Turn a vague client request into a clear, editable project brief. Returns decision-area points with exact quotes verified against the request."
+  },
+  "servers": [
+    {
+      "url": "https://briefready.bbroot.com"
+    }
+  ],
+  "paths": {
+    "/api/health": {
+      "get": {
+        "operationId": "getHealth",
+        "summary": "Check server and AI availability",
+        "responses": {
+          "200": {
+            "description": "Server is running",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": { "type": "boolean" },
+                    "ai": { "type": "boolean" }
+                  },
+                  "required": ["ok", "ai"]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/analyze": {
+      "post": {
+        "operationId": "analyzeRequest",
+        "summary": "Analyze a client request into brief decision areas",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "text": {
+                    "type": "string",
+                    "minLength": 3,
+                    "maxLength": 5000,
+                    "description": "The client's request message"
+                  }
+                },
+                "required": ["text"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Extracted points for the ten decision areas",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "points": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": { "type": "string" },
+                          "field": { "type": "string" },
+                          "status": { "type": "string", "enum": ["confirmed", "unclear", "missing"] },
+                          "value": { "type": "string" },
+                          "quote": { "type": "string" }
+                        }
+                      }
+                    },
+                    "model": { "type": "string" }
+                  }
+                }
+              }
+            }
+          },
+          "400": { "description": "Invalid text" },
+          "429": { "description": "Rate limit exceeded (10 requests/minute per IP)" },
+          "502": { "description": "AI analysis failed" },
+          "503": { "description": "AI key not configured" }
+        }
+      }
+    }
+  }
+}

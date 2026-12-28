@@ -18,6 +18,7 @@ export default function Effects() {
     let frameId;
     let mouse = null;
     let trail = [];
+    let blocks = [];
 
     function resize() {
       width = canvas.width = innerWidth;
@@ -91,21 +92,31 @@ export default function Effects() {
     }
 
     function draw() {
+      frameId = requestAnimationFrame(draw);
+      if (document.hidden) return;
       ctx.clearRect(0, 0, width, height);
       drawBlocks();
       drawTrail();
-      frameId = requestAnimationFrame(draw);
     }
 
-    resize();
-    const blocks = createBlocks();
-    draw();
+    function start() {
+      resize();
+      blocks = createBlocks();
+      draw();
 
-    addEventListener('resize', resize);
-    addEventListener('pointermove', handlePointerMove);
-    document.documentElement.addEventListener('pointerleave', handlePointerLeave);
+      addEventListener('resize', resize);
+      addEventListener('pointermove', handlePointerMove);
+      document.documentElement.addEventListener('pointerleave', handlePointerLeave);
+    }
+
+    // Wait for idle time so decorative animation never blocks first paint.
+    let idleId;
+    if ('requestIdleCallback' in window) idleId = requestIdleCallback(start, { timeout: 1500 });
+    else idleId = setTimeout(start, 250);
 
     return () => {
+      if ('requestIdleCallback' in window) cancelIdleCallback(idleId);
+      clearTimeout(idleId);
       cancelAnimationFrame(frameId);
       removeEventListener('resize', resize);
       removeEventListener('pointermove', handlePointerMove);
@@ -113,5 +124,5 @@ export default function Effects() {
     };
   }, []);
 
-  return <canvas ref={canvasRef} aria-hidden="true" className="pointer-events-none fixed inset-0 z-50" />;
+  return <canvas ref={canvasRef} aria-hidden="true" className="pointer-events-none fixed inset-0 z-50 h-full w-full" />;
 }

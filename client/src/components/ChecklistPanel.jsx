@@ -14,7 +14,9 @@ export default function ChecklistPanel({ checklist, extra, onExtraChange, onRemo
               {item.generated && (
                 <button
                   type="button"
-                  className="cursor-pointer font-mono text-xs underline hover:text-[#ff6a2b]"
+                  name={`remove-checklist-${item.id}`}
+                  aria-label={`Remove checklist item: ${item.text}`}
+                  className="shrink-0 cursor-pointer font-mono text-xs underline hover:text-[#ff6a2b]"
                   onClick={() => onRemoveItem(item.id)}
                 >
                   remove
@@ -24,6 +26,7 @@ export default function ChecklistPanel({ checklist, extra, onExtraChange, onRemo
           ))}
         </ul>
         <textarea
+          name="checklist-extra"
           aria-label="Add your own checklist items"
           rows={2}
           className="field mt-4"

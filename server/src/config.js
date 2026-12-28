@@ -11,6 +11,7 @@ export function loadConfig(env = process.env) {
 
   return {
     port: Number(env.PORT) || 5000,
+    siteUrl: (env.SITE_URL || 'https://briefready.bbroot.com').replace(/\/+$/, ''),
     apiKey,
     // Empty GEMINI_MODELS means "use the built-in order".
     models: customModels.length > 0 ? customModels : DEFAULT_MODELS,

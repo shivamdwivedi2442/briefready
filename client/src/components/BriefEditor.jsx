@@ -13,9 +13,10 @@ function BriefPointRow({ field, point, activeQuote, onHighlightQuote, onSetPoint
   }
 
   return (
-    <div className="mt-2 grid gap-3 sm:grid-cols-[1fr_9rem]">
+    <div className="mt-2 grid min-w-0 gap-2 sm:grid-cols-[1fr_9rem] sm:gap-3">
       <div className="min-w-0">
         <input
+          name={`brief-${point.id}-value`}
           aria-label={`${field.label} value`}
           className="field"
           value={point.value}
@@ -25,6 +26,8 @@ function BriefPointRow({ field, point, activeQuote, onHighlightQuote, onSetPoint
         {point.quote && (
           <button
             type="button"
+            name={`highlight-quote-${point.id}`}
+            aria-label={`Highlight quote "${point.quote}" in the original request`}
             onClick={() => onHighlightQuote(point.quote)}
             title="Highlight this quote in the original request"
             aria-pressed={activeQuote === point.quote}
@@ -55,7 +58,7 @@ export default function BriefEditor({ points, activeQuote, onHighlightQuote, onS
       {FIELDS.map((field) => (
         <div
           key={field.key}
-          className="border-b-2 border-neutral-900 p-4 last:border-0 dark:border-neutral-100"
+          className="border-b-2 border-neutral-900 p-3 last:border-0 dark:border-neutral-100 sm:p-4"
         >
           <h3 className="flex items-center gap-1.5 text-sm font-bold">
             {FIELD_ICONS[field.key] && (

@@ -7,4 +7,10 @@ import '@fontsource/space-mono/400.css';
 import '@fontsource/space-mono/700.css';
 import './index.css';
 
-createRoot(document.getElementById('root')).render(<App />);
+createRoot(getElementByIdOrThrow('root')).render(<App />);
+
+function getElementByIdOrThrow(id) {
+  const el = document.getElementById(id);
+  if (!el) throw new Error(`Root element #${id} not found`);
+  return el;
+}

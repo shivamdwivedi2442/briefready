@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ard.org/schema/v1/manifest.json",
+  "version": "1.0",
+  "name": "BriefReady",
+  "description": "Convert rough client requests into structured, client-ready project briefs.",
+  "url": "https://briefready.bbroot.com",
+  "entries": [
+    {
+      "id": "home",
+      "name": "BriefReady Web App",
+      "type": "web",
+      "url": "https://briefready.bbroot.com/",
+      "description": "Interactive project brief generator and scope analyzer"
+    },
+    {
+      "id": "generate-brief",
+      "name": "Generate Project Brief API",
+      "type": "api",
+      "url": "https://briefready.bbroot.com/api/brief",
+      "method": "POST",
+      "description": "Analyzes raw client messages and returns structured project scope, deliverables, and clarifying questions"
+    },
+    {
+      "id": "health",
+      "name": "API Health Check",
+      "type": "api",
+      "url": "https://briefready.bbroot.com/api/health",
+      "method": "GET",
+      "description": "Service health and AI availability status"
+    }
+  ]
+}

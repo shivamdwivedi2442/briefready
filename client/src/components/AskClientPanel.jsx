@@ -30,18 +30,19 @@ export default function AskClientPanel({
       meta={showAll ? 'all, by priority' : 'top 5 first'}
       className="!bg-neutral-900 text-white"
     >
-      <div className="p-4">
+      <div className="p-3 sm:p-4">
         <ol className="space-y-3">
           {questions.length === 0 && <li className="text-sm">Everything is confirmed.</li>}
           {questions.map((question, index) => (
-            <li key={question.id} className="flex gap-2">
-              <span className="pt-2 font-mono text-sm font-bold text-[#ff6a2b]">
+            <li key={question.id} className="flex min-w-0 gap-2">
+              <span className="shrink-0 pt-2 font-mono text-sm font-bold text-[#ff6a2b]">
                 {questionNumber(index)}
               </span>
               <textarea
+                name={`question-${index + 1}`}
                 aria-label={`Question ${index + 1}`}
                 rows={3}
-                className="field"
+                className="field min-w-0 flex-1"
                 value={question.text}
                 onChange={(event) => onQuestionChange(question.id, event.target.value)}
               />
@@ -50,24 +51,44 @@ export default function AskClientPanel({
         </ol>
 
         {allQuestions.length > 5 && (
-          <button type="button" className="mt-3 cursor-pointer font-mono text-xs underline" onClick={onToggleShowAll}>
+          <button
+            type="button"
+            name="toggle-questions"
+            aria-label={showAll ? 'Show top 5 questions only' : `Show all ${allQuestions.length} questions`}
+            className="mt-3 cursor-pointer font-mono text-xs underline"
+            onClick={onToggleShowAll}
+          >
             {showAll ? 'Show top 5 only' : `Show ${allQuestions.length - 5} more`}
           </button>
         )}
 
-        <div className="mt-5 flex flex-wrap gap-3">
+        <div className="mt-5 flex flex-wrap gap-2 sm:gap-3">
           <button
             type="button"
+            name="copy-questions"
+            aria-label="Copy questions to clipboard"
             className="btn btn-accent !bg-[#ff6a2b]"
             disabled={!questions.length}
             onClick={() => onCopy('questions', copyText(questions))}
           >
             {copied === 'questions' ? 'Copied ✓' : 'Copy questions'}
           </button>
-          <button type="button" className="btn" onClick={() => onCopy('brief', fullBrief())}>
+          <button
+            type="button"
+            name="copy-brief"
+            aria-label="Copy full brief to clipboard"
+            className="btn"
+            onClick={() => onCopy('brief', fullBrief())}
+          >
             {copied === 'brief' ? 'Copied ✓' : 'Copy brief'}
           </button>
-          <button type="button" className="btn" onClick={() => onDownload(fullBrief())}>
+          <button
+            type="button"
+            name="download-brief"
+            aria-label="Download brief as text file"
+            className="btn"
+            onClick={() => onDownload(fullBrief())}
+          >
             Download .txt
           </button>
         </div>

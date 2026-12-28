@@ -8,6 +8,8 @@
 
 **Paste the client's message. See what is confirmed, what is unclear and what is still missing — before you start work.**
 
+### [Live demo → https://briefready.bbroot.com](https://briefready.bbroot.com)
+
 ![NO SIGN-IN](https://img.shields.io/badge/NO_SIGN--IN-111111?style=for-the-badge) ![10 DECISION AREAS](https://img.shields.io/badge/10_DECISION_AREAS-ffd23f?style=for-the-badge&labelColor=111111) ![5000 CHAR INPUT](https://img.shields.io/badge/5000_CHAR_INPUT-fff4c2?style=for-the-badge&labelColor=111111) ![QUOTES VERIFIED](https://img.shields.io/badge/QUOTES_VERIFIED-b8f2c2?style=for-the-badge&labelColor=111111) ![9 TESTS PASSING](https://img.shields.io/badge/9_TESTS_PASSING-b8f2c2?style=for-the-badge&labelColor=111111) ![REACT 19](https://img.shields.io/badge/REACT_19-ff6a2b?style=for-the-badge&labelColor=111111) ![EXPRESS 5](https://img.shields.io/badge/EXPRESS_5-111111?style=for-the-badge&labelColor=ff6a2b)
 
 ■ NO SIGN-IN &nbsp; ■ QUOTES FROM THE REQUEST &nbsp; ■ NOTHING ASSUMED
@@ -77,7 +79,8 @@ Two built-in samples: `"Build a modern website quickly"` and a detailed bakery r
 | `CHECKLIST` | Uses only confirmed details; add your own items, remove generated ones |
 | `ASK_THE_CLIENT` | Prioritised questions, top 5 first and expandable; edit any question |
 | Export | Copy questions, copy the full brief or download `briefready-brief.txt` |
-| Theme | Light and dark, follows the OS first and remembers your choice |
+| Theme | Light by default, dark mode optional, remembers your choice |
+| SEO | Optimised title, description, canonical, Open Graph, Twitter card, JSON-LD (WebSite, WebApplication, FAQPage), `robots.txt`, dynamic `sitemap.xml`, web manifest, favicons and 1200×630 share image |
 | Draft | Auto-saves in this browser only (`localStorage`) |
 
 Vague wording such as "modern", "simple", "quickly", "ASAP" — and Hinglish equivalents like "sundar" and "jaldi" — is flagged as **unclear**, even if the AI marked it confirmed.
@@ -229,8 +232,12 @@ npm run dev               # http://localhost:5173  (proxies /api to :5000)
 | `GEMINI_API_KEY` | No | Enables AI analysis; without it the built-in rules run |
 | `GEMINI_MODELS` | No | Comma-separated model order override |
 | `PORT` | No | Server port (default `5000`) |
+| `SITE_URL` | No | Public origin for canonical, Open Graph and sitemap URLs (defaults to `https://briefready.bbroot.com`) |
+| `VITE_SITE_URL` | No | Build-time public origin for static hosts; only needed when Express does not serve the app |
 
 ## ■ PRODUCTION / DEPLOY
+
+Live at **https://briefready.bbroot.com** on AWS.
 
 ```bash
 cd client && npm install && npm run build
@@ -239,11 +246,12 @@ cd ../server && npm install --omit=dev && npm start
 
 Express serves `client/dist` and the API on the same port. Put Nginx or the host's HTTPS proxy in front.
 
-For a Node host such as Render or Railway:
+AWS (EC2 / Node host) deployment:
 
 - **Build command:** `cd client && npm install && npm run build && cd ../server && npm install --omit=dev`
 - **Start command:** `cd server && npm start`
-- **Env:** `GEMINI_API_KEY`, `PORT` (the host usually sets it)
+- **Env:** `GEMINI_API_KEY`, `PORT`, `SITE_URL=https://briefready.bbroot.com`
+- **GitHub Actions CD:** set `AWS_SSH_HOST`, `AWS_SSH_USER`, `AWS_SSH_KEY` secrets (and optional `AWS_APP_DIR` variable, default `/var/www/briefready`). Pushes to `main` deploy over SSH after tests pass; the job is skipped safely if secrets are missing.
 
 ## □ TESTS
 
@@ -273,7 +281,7 @@ Three improvements prioritised from the problem statement and Round 1 plan — *
 | Privacy | No sign-in, no cookies, no analytics, no database. The request goes to Google Gemini only for analysis when the server has a key; the server does not log or store it (only error messages on failure). Drafts stay in `localStorage` and clear with **New brief**. |
 | Security | API key lives only in server env (`.env` is git-ignored). 20kb body limit, strict zod validation, 10 analyses/minute per IP, React escaping, no user-supplied HTML rendered. |
 | Human oversight | AI output is a suggestion checked against the original text. Every field, status and checklist item is editable, and edited confirmed values are visibly marked. |
-| Accessibility | Semantic headings and labels, `aria-label` on inputs, listbox semantics and keyboard support for the status dropdown, `aria-live` copy feedback, `progressbar` roles for clarity, visible focus outlines, `prefers-reduced-motion`, dark mode follows OS preference, high-contrast text on pastel cards. |
+| Accessibility | Semantic headings and labels, `aria-label` on inputs, listbox semantics and keyboard support for the status dropdown, `aria-live` copy feedback, `progressbar` roles for clarity, visible focus outlines, `prefers-reduced-motion`, light theme by default with optional dark mode, high-contrast text on pastel cards. |
 | Responsible limits | Vague wording is never silently upgraded to a fact. Missing decisions show as `To be confirmed` and become client questions. |
 
 ## □ KNOWN LIMITATIONS

@@ -4,21 +4,174 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BriefReady</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&family=Space+Mono:wght@400;700&display=swap" media="print" onload="this.media='all'">
+  <noscript>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&family=Space+Mono:wght@400;700&display=swap">
+  </noscript>
+
+  <title>BriefReady — Turn Vague Client Requests Into Clear Project Briefs</title>
+  <meta name="description" content="Free no-sign-in tool that turns a vague client message into an editable project brief. See what is confirmed, what is unclear and what is missing — with every confirmed detail quoted from the request." />
+  <meta name="keywords" content="client brief generator, project brief template, requirement gathering, scope clarification, freelance client brief, vague request to brief, project discovery questions, BriefReady" />
+  <meta name="author" content="Shivam Dwivedi (Shivam Coder)" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#fff4c2" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)" />
+  <meta name="application-name" content="BriefReady" />
+  <meta name="apple-mobile-web-app-title" content="BriefReady" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+
+  <link rel="canonical" href="__SITE_URL__/" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" sizes="32x32" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="ard" href="/.well-known/ard.json" type="application/json" />
+  <link rel="alternate" type="text/markdown" href="/llms.txt" title="LLMs.txt" />
+  <link rel="alternate" type="application/json" href="/openapi.json" title="OpenAPI" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="BriefReady" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:title" content="BriefReady — Turn Vague Client Requests Into Clear Project Briefs" />
+  <meta property="og:description" content="Paste the client's message. See what is confirmed, what is unclear and what is still missing — before you start work. Free, no sign-in, quotes verified." />
+  <meta property="og:url" content="__SITE_URL__/" />
+  <meta property="og:image" content="__SITE_URL__/og-image.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="BriefReady — Vague ask to clear brief" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="BriefReady — Turn Vague Client Requests Into Clear Project Briefs" />
+  <meta name="twitter:description" content="Paste the client's message. See what is confirmed, what is unclear and what is still missing — before you start work." />
+  <meta name="twitter:image" content="__SITE_URL__/og-image.png" />
+  <meta name="twitter:image:alt" content="BriefReady — Vague ask to clear brief" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "__SITE_URL__/#website",
+        "name": "BriefReady",
+        "url": "__SITE_URL__/",
+        "description": "Turn a vague client request into a clear, editable project brief with quotes verified from the original message.",
+        "inLanguage": "en",
+        "publisher": {
+          "@type": "Person",
+          "name": "Shivam Dwivedi",
+          "alternateName": "Shivam Coder"
+        }
+      },
+      {
+        "@type": ["WebApplication", "SoftwareApplication"],
+        "@id": "__SITE_URL__/#app",
+        "name": "BriefReady",
+        "url": "__SITE_URL__/",
+        "description": "Free no-sign-in client brief generator. Extracts ten decision areas from a client message and shows what is confirmed, unclear or missing.",
+        "applicationCategory": "BusinessApplication",
+        "applicationSubCategory": "Project management and client intake",
+        "softwareVersion": "1.0.0",
+        "operatingSystem": "Any (web browser)",
+        "browserRequirements": "Requires JavaScript",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "featureList": [
+          "Extracts ten client brief decision areas",
+          "Verifies every confirmed detail against the exact quote",
+          "Flags vague wording as unclear",
+          "Generates prioritised client questions",
+          "Builds a checklist from confirmed details",
+          "Copy or download the brief as text",
+          "Works without AI using built-in rules",
+          "No sign-in, no cookies, no database"
+        ],
+        "author": {
+          "@type": "Person",
+          "name": "Shivam Dwivedi",
+          "alternateName": "Shivam Coder"
+        },
+        "image": "__SITE_URL__/og-image.png"
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "__SITE_URL__/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is BriefReady?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "BriefReady is a free, no-sign-in tool that turns a vague client message into an editable project brief. It extracts ten decision areas and shows what is confirmed, what is unclear and what is still missing before work starts."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does BriefReady avoid making assumptions?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "AI only suggests and code verifies. Any confirmed detail must be an exact quote from the client's message, vague words such as modern or quickly are forced to unclear, missing areas are shown as To be confirmed, and anything not in the request becomes a client question."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which decision areas does a BriefReady brief cover?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Project type, features, pages or screens, content, constraints, deadline, budget, design, responsibilities and definition of done."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is my client request stored?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. There are no accounts, cookies or database. The request is processed in memory and drafts stay only in your browser's local storage until you clear them or start a new brief."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does BriefReady work without AI or with Hinglish requests?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Without an AI key, built-in rules produce the draft offline, and the interface says which engine ran. Built-in rules understand English plus basic Hinglish keywords such as sundar and jaldi."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
   <script>
     try {
       var t = localStorage.getItem('briefready-theme');
-      if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark');
+      if (t === 'dark') document.documentElement.classList.add('dark');
     } catch (e) {}
   </script>
-  <link rel="preconnect" href="https://googleapis.com">
-  <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com" rel="stylesheet">
-
 </head>
 
 <body>
   <div id="root"></div>
+  <noscript>
+    <main>
+      <h1>BriefReady — Vague ask to clear brief</h1>
+      <p>Paste the client's message and see what is confirmed, what is unclear and what is still missing before you start work. BriefReady is a free, no-sign-in client brief generator that extracts project type, features, pages, content, constraints, deadline, budget, design, responsibilities and definition of done, verifies every confirmed detail against the client's exact words, and turns gaps into prioritised client questions.</p>
+      <p>BriefReady needs JavaScript to run. Please enable JavaScript in your browser.</p>
+    </main>
+  </noscript>
   <script type="module" src="/src/main.jsx"></script>
 </body>
 

@@ -36,7 +36,8 @@ export default function StatusSelect({ label, value, onChange }) {
     <div ref={wrapperRef} className="relative" onKeyDown={handleKeyDown}>
       <button
         type="button"
-        aria-label={`${label} status`}
+        name={`status-${label.toLowerCase().replace(/\s+/g, '-')}`}
+        aria-label={`${label} status: ${value}. Change status`}
         aria-haspopup="listbox"
         aria-expanded={open}
         className={`flex h-10 w-full cursor-pointer items-center justify-between gap-2 border-2 border-neutral-900 px-2 font-mono text-xs font-bold uppercase text-neutral-900 shadow-[3px_3px_0_#111] dark:border-neutral-100 dark:shadow-[3px_3px_0_#ff6a2b] ${STATUS_STYLE[value]}`}
@@ -59,7 +60,9 @@ export default function StatusSelect({ label, value, onChange }) {
             <li key={status}>
               <button
                 type="button"
+                name={`status-option-${status}`}
                 role="option"
+                aria-label={`Set ${label} status to ${status}`}
                 aria-selected={status === value}
                 onClick={() => pick(status)}
                 className={`flex h-10 w-full cursor-pointer items-center gap-1.5 px-2 text-left font-mono text-xs font-bold uppercase text-neutral-900 hover:brightness-95 ${STATUS_STYLE[status]}`}

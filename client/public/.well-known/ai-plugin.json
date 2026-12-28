@@ -1,0 +1,17 @@
+{
+  "schema_version": "v1",
+  "name_for_human": "BriefReady",
+  "name_for_model": "briefready",
+  "description_for_human": "Turn a vague client request into a clear, editable project brief with quotes verified from the original message.",
+  "description_for_model": "BriefReady analyzes a client request and extracts ten project decision areas: project type, features, pages, content, constraints, deadline, budget, design, responsibilities and definition of done. Each area is classified as confirmed (backed by an exact quote), unclear (vague wording) or missing. Use POST /api/analyze with a JSON body {\"text\": \"...\"} (3-5000 characters) to get points and the engine model. No authentication is required. Do not assume a detail unless its exact quote exists in the request.",
+  "auth": {
+    "type": "none"
+  },
+  "api": {
+    "type": "openapi",
+    "url": "https://briefready.bbroot.com/openapi.json"
+  },
+  "logo_url": "https://briefready.bbroot.com/icon-512.png",
+  "contact_email": "contact@briefready.bbroot.com",
+  "legal_info_url": "https://briefready.bbroot.com/"
+}

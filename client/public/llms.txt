@@ -1,0 +1,21 @@
+# BriefReady
+
+> Convert rough client requests into structured briefs. BriefReady turns a vague client message into a clear, editable project brief, showing what is confirmed, unclear, or missing.
+
+## Pages
+
+- [Home](https://briefready.bbroot.com/): Convert rough client requests into structured briefs
+
+## API Endpoints
+
+- [Health Check](https://briefready.bbroot.com/api/health): Service status endpoint
+- [Analyze Request](https://briefready.bbroot.com/api/analyze): POST endpoint to analyze client text
+
+## Machine-readable resources
+
+- OpenAPI schema: https://briefready.bbroot.com/openapi.json
+- ARD manifest: https://briefready.bbroot.com/.well-known/ard.json
+- AI plugin manifest: https://briefready.bbroot.com/.well-known/ai-plugin.json
+- Sitemap: https://briefready.bbroot.com/sitemap.xml
+- Robots: https://briefready.bbroot.com/robots.txt
+- Web manifest: https://briefready.bbroot.com/site.webmanifest
