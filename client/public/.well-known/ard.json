@@ -1,42 +1,32 @@
-﻿{
-  "": "https://ard.org",
+{
+  "$schema": "https://ard.org/schema/v1/manifest.json",
   "version": "1.0",
   "name": "BriefReady",
   "description": "Convert rough client requests into structured, client-ready project briefs.",
   "url": "https://briefready.bbroot.com",
   "entries": [
     {
-      "identifier": "briefready-home",
-      "displayName": "BriefReady Web App",
-      "mediaType": "text/html",
-      "url": "https://briefready.bbroot.com",
-      "description": "Interactive project brief generator and scope analyzer",
-      "representativeQueries": [
-        "generate project brief from client message",
-        "create software scope and deliverables"
-      ]
+      "id": "home",
+      "name": "BriefReady Web App",
+      "type": "web",
+      "url": "https://briefready.bbroot.com/",
+      "description": "Interactive project brief generator and scope analyzer"
     },
     {
-      "identifier": "generate-brief-api",
-      "displayName": "Generate Project Brief API",
-      "mediaType": "application/json",
-      "url": "https://briefready.bbroot.com",
-      "description": "Analyzes raw client messages and returns structured project scope, deliverables, and clarifying questions",
-      "representativeQueries": [
-        "analyze client requirements API",
-        "extract project deliverables and clarifying questions"
-      ]
+      "id": "generate-brief",
+      "name": "Generate Project Brief API",
+      "type": "api",
+      "url": "https://briefready.bbroot.com/api/brief",
+      "method": "POST",
+      "description": "Analyzes raw client messages and returns structured project scope, deliverables, and clarifying questions"
     },
     {
-      "identifier": "health-check-api",
-      "displayName": "API Health Check",
-      "mediaType": "application/json",
-      "url": "https://briefready.bbroot.com",
-      "description": "Service health and AI availability status",
-      "representativeQueries": [
-        "check BriefReady API status",
-        "verify BriefReady service health"
-      ]
+      "id": "health",
+      "name": "API Health Check",
+      "type": "api",
+      "url": "https://briefready.bbroot.com/api/health",
+      "method": "GET",
+      "description": "Service health and AI availability status"
     }
   ]
 }
