@@ -272,7 +272,23 @@ Manual checklist:
 - [ ] Dark/light toggle, keyboard-only status dropdown (Tab, ArrowDown, Escape), mobile width layout.
 - [ ] Server running with and without the Gemini key (AI path and rules fallback).
 
-Three improvements prioritised from the problem statement and Round 1 plan — **quote highlighting**, a **brief clarity score** and a **complete checklist** covering every confirmed field — are implemented.
+## ■ ROUND 2 PROGRESS AGAINST THE ROUND 1 PLAN
+
+The core BriefReady workflow is implemented: users can paste a project request, review and edit the generated brief, check Confirmed / Unclear / Missing statuses, verify original source quotes, use quote highlighting, view the clarity score, review the confirmed deliverables checklist, and copy or export the brief as TXT.
+
+**Implemented in Round 2:**
+- Core request-to-brief workflow.
+- Editable decision statuses and generated brief.
+- Original quote verification and quote highlighting.
+- Clarity score and confirmed deliverables checklist.
+- Prioritised client questions.
+- Copy and TXT export.
+
+**Deferred from the Round 1 plan:**
+- User accounts and database-backed saved projects.
+- A shareable client answer link where clients can answer questions directly.
+
+Drafts are currently saved in the browser using localStorage. Users can share the brief by copying or exporting it. TXT export is not a replacement for the planned client answer link.
 
 ## ■ PRIVACY, SECURITY & RESPONSIBLE DESIGN
 
@@ -293,14 +309,23 @@ Three improvements prioritised from the problem statement and Round 1 plan — *
 - AI quality and availability depend on the Gemini quota; the app degrades to rules and labels the analysis as rule-based.
 - One request is analysed at a time; drafts can be lost if browser storage is cleared.
 
-## ■ ROADMAP
+## □ ROADMAP
 
-1. No-login **client answer link**: send questions, collect answers, import them back into the brief.
-2. Saved project list / optional workspace sync across devices.
-3. PDF export and a shareable brief page.
-4. Expand the rule-based engine for more Indian languages and more vague-term patterns.
-5. Version history for a brief (before/after edits) and multiple briefs per client.
-6. Privacy-preserving load/error telemetry and a small evaluation set of anonymised real requests.
+### Three planned Round 3 improvements
+
+1. **No-login client answer link:** Generate a secure, expiring link so clients can answer prioritised questions without creating an account. Their answers will update the corresponding brief fields.
+
+2. **Quote highlighting refinement:** Improve source navigation and highlighting for long requests, repeated phrases and edge cases. The basic quote-highlighting feature is already implemented.
+
+3. **Clarity score and client approval:** Connect client answers and resolved decisions to the clarity score, then add a client approval action with approval status and date tracking.
+
+### Longer-term roadmap
+
+4. Saved project list / optional workspace sync across devices.
+5. PDF export and a shareable brief page.
+6. Expand the rule-based engine for more Indian languages and more vague-term patterns.
+7. Version history for a brief and multiple briefs per client.
+8. Privacy-preserving load/error telemetry and a small evaluation set of anonymised real requests.
 
 ## □ AUTHOR / CONTRIBUTION
 
